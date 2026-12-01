@@ -863,7 +863,7 @@ window.PORTRAIT_SRC = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAA
   <div id="motu-password-gate">
     <form class="gate-card" id="motu-password-form">
       <h1>MOTU</h1>
-      <p>Enter the password to view this artwork.</p>
+      <p>Enter the password to view this artwork.</p><p class="gate-privacy" style="font-size:11px;line-height:1.5;color:#888;margin-top:-12px">Login attempts are recorded with IP address, approximate location, browser, device and operating system.</p>
       <input id="motu-password-input" type="password" placeholder="Password" autocomplete="current-password" aria-label="Password" required />
       <button type="submit">UNLOCK</button>
       <div class="gate-error" id="motu-password-error" role="alert"></div>
@@ -876,18 +876,40 @@ window.PORTRAIT_SRC = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAA
       const form = document.getElementById('motu-password-form');
       const input = document.getElementById('motu-password-input');
       const error = document.getElementById('motu-password-error');
-      const expected = '91d53d78bea24d7b2ccf60711a96abc71210dda203ef26cde8451eeb3630af14';
       form.addEventListener('submit', async function(event){
         event.preventDefault();
-        const data = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(input.value));
-        const actual = Array.from(new Uint8Array(data), b => b.toString(16).padStart(2,'0')).join('');
-        if (actual === expected) {
-          sessionStorage.setItem('motu-unlocked', 'yes');
-          gate.remove();
-        } else {
-          error.textContent = 'Incorrect password. Please try again.';
-          input.value = '';
-          input.focus();
+        const button = form.querySelector('button');
+        button.disabled = true;
+        button.textContent = 'CHECKING…';
+        error.textContent = '';
+        try {
+          let visitorId = localStorage.getItem('motu-visitor-id');
+          if (!visitorId) {
+            visitorId = (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random().toString(16).slice(2));
+            localStorage.setItem('motu-visitor-id', visitorId);
+          }
+          const response = await fetch('https://hfmsdvzgrztrutzuruhs.supabase.co/functions/v1/motu-login', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'apikey': 'sb_publishable_J0na_1ta_9BAIyZDt9VZFw_OAh6hAng'
+            },
+            body: JSON.stringify({ password: input.value, visitorId })
+          });
+          const result = await response.json();
+          if (response.ok && result.ok) {
+            sessionStorage.setItem('motu-unlocked', 'yes');
+            gate.remove();
+          } else {
+            error.textContent = result.error || 'Unable to verify password. Please try again.';
+            input.value = '';
+            input.focus();
+          }
+        } catch (e) {
+          error.textContent = 'Could not connect. Please try again.';
+        } finally {
+          button.disabled = false;
+          button.textContent = 'UNLOCK';
         }
       });
     })();
