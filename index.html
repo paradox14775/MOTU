@@ -850,6 +850,128 @@ window.PORTRAIT_SRC = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAA
 
 </script>
 
+
+  <style>
+    html,body{overflow:auto;touch-action:auto;user-select:auto}
+    #motu-gallery-home{display:none;position:fixed;inset:0;z-index:1000;overflow:auto;background:#080809;color:#f3f3f3;font-family:Arial,sans-serif;padding:clamp(22px,5vw,64px)}
+    #motu-gallery-home .gh-wrap{max-width:1120px;margin:0 auto}
+    #motu-gallery-home .gh-top{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:56px}
+    #motu-gallery-home .gh-logo{font:700 22px ui-monospace,monospace;letter-spacing:6px}
+    #motu-gallery-home .gh-kicker{color:#888;font:11px ui-monospace,monospace;letter-spacing:3px}
+    #motu-gallery-home h1{font-size:clamp(42px,8vw,82px);font-weight:500;letter-spacing:-4px;line-height:1;margin:12px 0 18px}
+    #motu-gallery-home .gh-sub{color:#999;font-size:15px;line-height:1.7;max-width:500px}
+    #motu-gallery-home .gh-actions{display:flex;gap:10px;flex-wrap:wrap;margin:28px 0 52px}
+    #motu-gallery-home button,#motu-gallery-home .gh-file{border:1px solid #444;background:#eee;color:#111;padding:12px 18px;border-radius:3px;font-size:12px;letter-spacing:1px;cursor:pointer}
+    #motu-gallery-home button.ghost{background:transparent;color:#eee}
+    #motu-gallery-home .gh-section-head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:34px 0 16px}
+    #motu-gallery-home h2{font-size:20px;font-weight:500}
+    #motu-gallery-home .gh-muted{color:#888;font-size:12px}
+    #motu-gallery-home .gh-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+    #motu-gallery-home .gh-card{min-height:180px;border:1px solid #292929;background:#111;padding:18px;display:flex;flex-direction:column;justify-content:space-between;cursor:pointer;transition:border-color .2s}
+    #motu-gallery-home .gh-card:hover{border-color:#888}
+    #motu-gallery-home .gh-icon{font-size:28px;margin-bottom:28px}
+    #motu-gallery-home .gh-card strong{font-size:16px;font-weight:500}
+    #motu-gallery-home .gh-card span{display:block;color:#888;font-size:12px;margin-top:7px}
+    #motu-gallery-home .gh-content{display:none}
+    #motu-gallery-home .gh-content.active{display:block}
+    #motu-gallery-home .gh-items{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px}
+    #motu-gallery-home .gh-item{border:1px solid #292929;background:#111;min-height:150px;overflow:hidden}
+    #motu-gallery-home .gh-item img{width:100%;height:180px;object-fit:cover;display:block}
+    #motu-gallery-home .gh-item .gh-item-text{padding:14px}
+    #motu-gallery-home .gh-item p{color:#aaa;font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere}
+    #motu-gallery-home .gh-item small{color:#777;display:block;margin-top:8px}
+    #motu-gallery-home .gh-empty{padding:32px;border:1px dashed #444;color:#888;font-size:13px;line-height:1.7}
+    #motu-gallery-home .gh-form{display:none;border:1px solid #333;background:#101010;padding:20px;margin:18px 0}
+    #motu-gallery-home input,#motu-gallery-home textarea,#motu-gallery-home select{width:100%;background:#080808;color:#eee;border:1px solid #444;padding:12px;margin:7px 0 14px;font:13px Arial}
+    #motu-gallery-home textarea{min-height:110px;resize:vertical}
+    #motu-gallery-home label{font-size:12px;color:#aaa}
+    #motu-gallery-home .gh-footer{margin-top:60px;color:#666;font:11px ui-monospace,monospace;letter-spacing:2px}
+    @media(max-width:600px){#motu-gallery-home .gh-top{margin-bottom:38px}#motu-gallery-home h1{letter-spacing:-2px}}
+  </style>
+  <main id="motu-gallery-home">
+    <div class="gh-wrap">
+      <header class="gh-top"><div class="gh-logo">MOTU</div><div class="gh-kicker">PERSONAL ARCHIVE / 001</div></header>
+      <section id="gh-home">
+        <div class="gh-kicker">A SPACE FOR EVERYTHING I MAKE</div>
+        <h1>My little<br>universe.</h1>
+        <p class="gh-sub">A home for photographs, art, notes, ideas and everything worth keeping.</p>
+        <div class="gh-actions"><button id="gh-upload-open">＋ ADD SOMETHING</button><button class="ghost" id="gh-view-all">VIEW ALL</button></div>
+        <div class="gh-grid">
+          <div class="gh-card" data-category="Images"><div class="gh-icon">▧</div><div><strong>Images</strong><span>Photos, memories & visual moments</span></div></div>
+          <div class="gh-card" data-category="Art"><div class="gh-icon">✳</div><div><strong>Art</strong><span>Digital art, sketches & experiments</span></div></div>
+          <div class="gh-card" data-category="Notes"><div class="gh-icon">☷</div><div><strong>Notes</strong><span>Thoughts, writing & little reminders</span></div></div>
+          <div class="gh-card" data-category="Other"><div class="gh-icon">＋</div><div><strong>Other things</strong><span>Anything that doesn't fit elsewhere</span></div></div>
+        </div>
+      </section>
+      <section id="gh-library" class="gh-content">
+        <div class="gh-section-head"><div><div class="gh-kicker">YOUR COLLECTION</div><h2 id="gh-library-title">All things</h2></div><button class="ghost" id="gh-back">← HOME</button></div>
+        <div class="gh-actions"><button id="gh-upload-open-2">＋ ADD SOMETHING</button><span class="gh-muted" id="gh-count"></span></div>
+        <div id="gh-form" class="gh-form">
+          <label for="gh-category">SECTION</label><select id="gh-category"><option>Images</option><option>Art</option><option>Notes</option><option>Other</option></select>
+          <label for="gh-title">TITLE</label><input id="gh-title" maxlength="80" placeholder="Give it a name">
+          <div id="gh-file-wrap"><label for="gh-file-input">CHOOSE FILE</label><input id="gh-file-input" type="file" accept="image/*,video/*,.pdf,.txt,.md"></div>
+          <div id="gh-note-wrap" style="display:none"><label for="gh-note">YOUR NOTE</label><textarea id="gh-note" placeholder="Write something..."></textarea></div>
+          <button id="gh-save">SAVE TO THIS BROWSER</button><button class="ghost" id="gh-cancel">CANCEL</button>
+          <p class="gh-muted">Items are saved in this browser on this device for now.</p>
+        </div>
+        <div id="gh-items" class="gh-items"></div>
+      </section>
+      <div class="gh-footer">IYKYK · MADE OF MOMENTS</div>
+    </div>
+  </main>
+  <script>
+  (function(){
+    const gallery=document.getElementById('motu-gallery-home');
+    if(!gallery)return;
+    const home=document.getElementById('gh-home'),library=document.getElementById('gh-library');
+    const form=document.getElementById('gh-form'),items=document.getElementById('gh-items');
+    let current='All';
+    const dbReq=indexedDB.open('MOTUArchive',1);
+    dbReq.onupgradeneeded=()=>dbReq.result.createObjectStore('items',{keyPath:'id',autoIncrement:true});
+    dbReq.onsuccess=()=>{window.motuArchiveDB=dbReq.result;};
+    function showGallery(){gallery.style.display='block';document.getElementById('portrait').style.display='none';document.getElementById('name-tag').style.display='none';document.getElementById('welcome').style.display='none';}
+    window.motuShowGallery=showGallery;
+    function allItems(){return new Promise(resolve=>{if(!window.motuArchiveDB)return resolve([]);const r=window.motuArchiveDB.transaction('items').objectStore('items').getAll();r.onsuccess=()=>resolve(r.result||[]);});}
+    async function render(){
+      const all=await allItems(),shown=current==='All'?all:all.filter(x=>x.category===current);
+      document.getElementById('gh-library-title').textContent=current==='All'?'All things':current;
+      document.getElementById('gh-count').textContent=shown.length+' saved';
+      items.innerHTML='';
+      if(!shown.length){items.innerHTML='<div class="gh-empty">Nothing here yet. Add your first '+(current==='All'?'item':current.toLowerCase().slice(0,-1))+' using the button above.</div>';return;}
+      shown.sort((a,b)=>b.created-a.created).forEach(x=>{
+        const card=document.createElement('article');card.className='gh-item';
+        if(x.blob&&x.blob.type.startsWith('image/')){const img=document.createElement('img');img.src=URL.createObjectURL(x.blob);card.appendChild(img);}
+        const body=document.createElement('div');body.className='gh-item-text';
+        const title=document.createElement('p');title.textContent=x.title||x.name||x.category;body.appendChild(title);
+        if(x.note){const p=document.createElement('p');p.textContent=x.note;body.appendChild(p);}
+        const small=document.createElement('small');small.textContent=x.category+' · '+new Date(x.created).toLocaleDateString();body.appendChild(small);
+        const del=document.createElement('button');del.className='ghost';del.textContent='DELETE';del.style.marginTop='12px';del.onclick=()=>{const tx=window.motuArchiveDB.transaction('items','readwrite');tx.objectStore('items').delete(x.id);tx.oncomplete=render;};body.appendChild(del);card.appendChild(body);items.appendChild(card);
+      });
+    }
+    function openLibrary(category){current=category;home.style.display='none';library.classList.add('active');render();}
+    gallery.querySelectorAll('[data-category]').forEach(el=>el.onclick=()=>openLibrary(el.dataset.category));
+    document.getElementById('gh-view-all').onclick=()=>openLibrary('All');
+    document.getElementById('gh-back').onclick=()=>{library.classList.remove('active');home.style.display='block';form.style.display='none';};
+    function openForm(){form.style.display='block';document.getElementById('gh-category').value=current==='All'?'Images':current;toggleFields();}
+    document.getElementById('gh-upload-open').onclick=()=>{openLibrary('All');openForm();};
+    document.getElementById('gh-upload-open-2').onclick=openForm;
+    document.getElementById('gh-cancel').onclick=()=>form.style.display='none';
+    const category=document.getElementById('gh-category');
+    function toggleFields(){const note=category.value==='Notes';document.getElementById('gh-file-wrap').style.display=note?'none':'block';document.getElementById('gh-note-wrap').style.display=note?'block':'none';}
+    category.onchange=toggleFields;
+    document.getElementById('gh-save').onclick=async()=>{
+      if(!window.motuArchiveDB){alert('Archive is still loading. Try again in a moment.');return;}
+      const cat=category.value,title=document.getElementById('gh-title').value.trim(),note=document.getElementById('gh-note').value.trim(),file=document.getElementById('gh-file-input').files[0];
+      if(cat==='Notes'&&!note){alert('Write a note first.');return;}
+      if(cat!=='Notes'&&!file){alert('Choose a file first.');return;}
+      const tx=window.motuArchiveDB.transaction('items','readwrite');
+      tx.objectStore('items').add({category:cat,title:title||file?.name||'Untitled',note,blob:file||null,created:Date.now()});
+      tx.oncomplete=()=>{document.getElementById('gh-title').value='';document.getElementById('gh-note').value='';document.getElementById('gh-file-input').value='';form.style.display='none';render();};
+    };
+    if(sessionStorage.getItem('motu-unlocked')==='yes')showGallery();
+  })();
+  </script>
+
   <style>
     #motu-password-gate{position:fixed;inset:0;z-index:2147483647;display:flex;align-items:center;justify-content:center;padding:24px;background:#080808;color:#f5f5f5;font-family:Arial,sans-serif}
     #motu-password-gate .gate-card{width:min(360px,100%);padding:32px 26px;border:1px solid #383838;border-radius:16px;background:#111;text-align:center;box-shadow:0 18px 60px #0009}
