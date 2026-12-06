@@ -1023,6 +1023,7 @@ window.PORTRAIT_SRC = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAA
           if (response.ok && result.ok) {
             sessionStorage.setItem('motu-unlocked', 'yes');
             gate.remove();
+            if (window.motuShowGallery) window.motuShowGallery();
           } else {
             error.textContent = result.error || 'Unable to verify password. Please try again.';
             input.value = '';
