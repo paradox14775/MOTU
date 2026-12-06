@@ -934,10 +934,21 @@ window.PORTRAIT_SRC = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAA
     function allItems(){return new Promise(resolve=>{if(!window.motuArchiveDB)return resolve([]);const r=window.motuArchiveDB.transaction('items').objectStore('items').getAll();r.onsuccess=()=>resolve(r.result||[]);});}
     async function render(){
       const all=await allItems(),shown=current==='All'?all:all.filter(x=>x.category===current);
+      const featured=(current==='All'||current==='Art')?1:0;
       document.getElementById('gh-library-title').textContent=current==='All'?'All things':current;
-      document.getElementById('gh-count').textContent=shown.length+' saved';
+      document.getElementById('gh-count').textContent=(shown.length+featured)+' saved';
       items.innerHTML='';
-      if(!shown.length){items.innerHTML='<div class="gh-empty">Nothing here yet. Add your first '+(current==='All'?'item':current.toLowerCase().slice(0,-1))+' using the button above.</div>';return;}
+      if(featured){
+        const card=document.createElement('article');card.className='gh-item';
+        const preview=document.createElement('div');preview.style.cssText='height:180px;display:grid;place-items:center;background:radial-gradient(circle,#292929,#080808);color:#eee;font: bold 42px monospace;letter-spacing:8px';preview.textContent='MOTU';card.appendChild(preview);
+        const body=document.createElement('div');body.className='gh-item-text';
+        const title=document.createElement('p');title.textContent='Animated ASCII Portrait';body.appendChild(title);
+        const desc=document.createElement('p');desc.textContent='Your original interactive portrait artwork';body.appendChild(desc);
+        const small=document.createElement('small');small.textContent='ART · FEATURED';body.appendChild(small);
+        const link=document.createElement('a');link.href='/art/animated-ascii-portrait.html';link.target='_blank';link.rel='noopener';link.textContent='OPEN ARTWORK ↗';link.style.cssText='display:inline-block;margin-top:14px;color:#eee;font-size:12px;text-decoration:underline';body.appendChild(link);
+        card.appendChild(body);items.appendChild(card);
+      }
+      if(!shown.length&&!featured){items.innerHTML='<div class="gh-empty">Nothing here yet. Add your first '+(current==='All'?'item':current.toLowerCase().slice(0,-1))+' using the button above.</div>';return;}
       shown.sort((a,b)=>b.created-a.created).forEach(x=>{
         const card=document.createElement('article');card.className='gh-item';
         if(x.blob&&x.blob.type.startsWith('image/')){const img=document.createElement('img');img.src=URL.createObjectURL(x.blob);card.appendChild(img);}
